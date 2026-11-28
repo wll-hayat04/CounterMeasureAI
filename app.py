@@ -503,7 +503,7 @@ elif navigation.startswith('◉'):
     block('Analyse scientifique', 'Comparer nos rangs moyens expérimentaux au Tableau 4 de Noronha et al. (2026).',
           '04 · BENCHMARK')
     a, b, c = st.columns(3)
-    with a: kpi(f'{rho:.4f}', 'Corrélation Spearman', 'Concordance très faible', 'ρ', 'orange')
+    with a: kpi(f'{rho:.4f}', 'Corrélation Spearman', 'Concordance positive faible', 'ρ', 'orange')
     with b: kpi('0.288', 'SD moyen publié', 'Analyse de l’article', '≋', 'blue')
     with c: kpi('0.968', 'RI moyen publié', 'Analyse de l’article', '↗', 'green')
     left, right = st.columns([1.55, 1], gap='large')
