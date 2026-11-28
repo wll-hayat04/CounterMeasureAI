@@ -30,6 +30,7 @@ from experiment import (
     v2_status,
 )
 from llm_engine import evaluate_one, evaluate_groq
+from groq_results import groq_status, groq_matrix
 
 ROOT = Path(__file__).resolve().parent
 ACCENT = '#6155E8'
@@ -181,11 +182,11 @@ def comparison_figure(comp: pd.DataFrame) -> go.Figure:
         mode='markers+text', text=comp.index.tolist(), textposition='top center',
         textfont=dict(size=10, color='#738096'),
         marker=dict(size=13, color=ACCENT, opacity=.85, line=dict(color='white', width=2)),
-        hovertemplate='<b>%{text}</b><br>Étude : %{x:.2f}<br>Llama : %{y:.2f}<extra></extra>',
+        hovertemplate='<b>%{text}</b><br>Étude : %{x:.2f}<br>Expérience : %{y:.2f}<extra></extra>',
     ))
     fig.add_shape(type='line', x0=1, y0=1, x1=19, y1=19,
                   line=dict(color='#B6C0D3', width=1.6, dash='dash'))
-    fig.update_layout(xaxis_title='Rang moyen publié', yaxis_title='Rang moyen Llama')
+    fig.update_layout(xaxis_title='Rang moyen publié', yaxis_title='Rang moyen expérimental')
     fig.update_xaxes(range=[0, 20], dtick=3)
     fig.update_yaxes(range=[20, 0], dtick=3)
     return chart_layout(fig, 480)
@@ -244,7 +245,8 @@ def download_csv(title: str, frame: pd.DataFrame, name: str) -> None:
 # -------- Data and state --------
 v1, v1_path = load_v1()
 v2_valid, v2_invalid = v2_status()
-if v1 is None and len(v2_valid) != 19:
+groq_valid, groq_invalid = groq_status()
+if v1 is None and len(v2_valid) != 19 and len(groq_valid) != 19:
     st.error('Aucune matrice de scores complète disponible. Vérifie data/llm_evaluations/.')
     st.stop()
 
@@ -252,7 +254,9 @@ crit = criteria()
 cm_catalog = catalog()
 versions = (['V1 · Baseline (19/19)'] if v1 is not None else [])
 if len(v2_valid) == 19:
-    versions.append('V2 · Justifications (19/19)')
+    versions.append('V2 · Llama local (19/19)')
+if len(groq_valid) == 19:
+    versions.append('V3 · Groq GPT-OSS 20B (19/19)')
 
 with st.sidebar:
     st.markdown('''<div class="sidebar-logo">
@@ -267,23 +271,26 @@ with st.sidebar:
     ], label_visibility='collapsed', key='cm_navigation')
     st.markdown('<div class="sidebar-caption">EXPÉRIMENTATION</div>', unsafe_allow_html=True)
     st.selectbox('Scénario', ['SC01 · NHS / COVID-19'], help='SC02 et SC03 : données brutes non publiées.')
-    version = st.selectbox('Matrice de scores', versions,
-                           help='V2 ne sera sélectionnable que lorsque les 19 évaluations seront valides.')
+    preferred = next((i for i, text in enumerate(versions) if text.startswith('V3')), 0)
+    version = st.selectbox('Matrice de scores', versions, index=preferred,
+                           help='Choisir une matrice complète : V1 Llama, V2 Llama local ou V3 Groq (sans mélanger les modèles).')
     st.markdown('<div class="sidebar-caption">ÉTAT DU MODÈLE</div>', unsafe_allow_html=True)
-    progress = len(v2_valid) / 19
+    progress = len(groq_valid) / 19
     st.markdown(
         '<div class="sidebar-status"><div class="status-heading"><span class="status-pulse"></span>'
         '<span>Research workspace</span></div>'
-        f'<div class="status-figure">{len(v2_valid)} <span>/ 19</span></div>'
-        '<div class="status-label">Évaluations V2 validées</div>'
+        f'<div class="status-figure">{len(groq_valid)} <span>/ 19</span></div>'
+        '<div class="status-label">Évaluations Groq sauvegardées</div>'
         f'<div class="status-track"><div class="status-fill" style="width:{progress * 100:.2f}%"></div></div>'
-        '<div class="status-foot">V1 complète · Résultats locaux</div></div>',
+        f'<div class="status-foot">V1 : 19/19 · V2 locale : {len(v2_valid)}/19</div></div>',
         unsafe_allow_html=True,
     )
     st.markdown('<div class="sidebar-footer">ACADEMIC RESEARCH PROTOTYPE<br>Noronha et al. (2026) · MCDA × LLM</div>', unsafe_allow_html=True)
 
 using_v2 = version.startswith('V2')
-matrix = matrix_from_v2(v2_valid) if using_v2 else v1
+using_groq = version.startswith('V3')
+matrix = groq_matrix(groq_valid) if using_groq else (matrix_from_v2(v2_valid) if using_v2 else v1)
+matrix.index.name = 'id'
 rank, normalized, weighted = evaluate_matrix(matrix)
 weight_sets, ranks, score_sets, robust = sensitivity(matrix)
 comp, rho = comparison_to_table4(robust)
@@ -498,20 +505,30 @@ elif navigation.startswith('◎'):
     block('Évaluations LLM', 'Auditer les scores et les justifications, sans modifier les données expérimentales.',
           '05 · EXPLICABILITÉ')
     a, b, c = st.columns(3)
-    with a: kpi(f'{len(v2_valid)}/19', 'V2 validées', 'Scores + justifications', '✦')
-    with b: kpi(str(19-len(v2_valid)), 'Évaluations restantes', 'Campagne Llama locale', '◔', 'orange')
-    with c: kpi('19/19' if v1 is not None else '0/19', 'Baseline V1', 'Matrice complète', '✓', 'green')
-    st.progress(len(v2_valid)/19, text=f'Progression du protocole V2 : {len(v2_valid)} / 19')
+    with a: kpi(f'{len(groq_valid)}/19', 'V3 · Groq sauvegardées', 'Scores + justifications', '✦', 'green')
+    with b: kpi(f'{len(groq_valid)*5}/95', 'Justifications Groq', 'Paires contre-mesure × critère', '◇', 'blue')
+    with c: kpi('19/19' if v1 is not None else '0/19', 'V1 · Baseline', 'Matrice complète', '✓', 'green')
+    st.progress(len(groq_valid)/19, text=f'Campagne Groq GPT-OSS 20B enregistrée : {len(groq_valid)} / 19')
+    st.caption(f'Expériences séparées : V1 Llama 19/19 · V2 Llama local {len(v2_valid)}/19 (archive) · V3 Groq {len(groq_valid)}/19.')
     if v2_invalid:
         st.error('Fichiers V2 invalides : ' + str(v2_invalid))
+    if groq_invalid:
+        st.error('Fichiers Groq invalides : ' + str(groq_invalid))
     left, right = st.columns([1.45, 1], gap='large')
     with left:
         block('Audit des justifications', 'Explore les notes et leurs explications criterion par critère.')
+        audit_sources = {}
+        if groq_valid:
+            audit_sources['V3 · Groq GPT-OSS 20B'] = groq_valid
         if v2_valid:
-            sel = st.selectbox('Contre-mesure évaluée', sorted(v2_valid),
+            audit_sources['V2 · Llama local'] = v2_valid
+        if audit_sources:
+            audit_name = st.selectbox('Campagne expérimentale', list(audit_sources))
+            audit_valid = audit_sources[audit_name]
+            sel = st.selectbox('Contre-mesure évaluée', sorted(audit_valid),
                                format_func=lambda key: f'{key} · {str(cm_catalog.loc[key, "name"])[:58]}')
             for cid in CRIT_IDS:
-                item = v2_valid[sel]['scores_and_justifications'][cid]
+                item = audit_valid[sel]['scores_and_justifications'][cid]
                 st.markdown(
                     f'<div class="criterion-audit"><div class="audit-head"><strong>{cid} · '
                     f'{h(crit.loc[cid, "name"])}</strong><span>{int(item["score"])}/10</span></div>'
@@ -519,15 +536,20 @@ elif navigation.startswith('◎'):
                 )
             if v1 is not None:
                 values_v1 = [int(v1.loc[sel, i]) for i in CRIT_IDS]
-                values_v2 = [v2_valid[sel]['scores_and_justifications'][i]['score'] for i in CRIT_IDS]
-                st.caption(f'V1 : {values_v1}   |   V2 : {values_v2}')
+                values_selected = [audit_valid[sel]['scores_and_justifications'][i]['score'] for i in CRIT_IDS]
+                st.caption(f'V1 Llama : {values_v1}   |   {audit_name} : {values_selected}')
         else:
-            st.info('Aucune évaluation V2 sauvegardée dans ce dossier.')
+            st.info('Aucune évaluation Llama V2 ni Groq V3 sauvegardée dans ce dossier.')
     with right:
-        block('Collecte expérimentale', 'Chaque évaluation est sauvegardée localement et validée.')
-        pending = [key for key in cm_catalog.index if key not in v2_valid]
+        block('Évaluation à la demande', 'Démo Groq temporaire ; la campagne complète enregistrée reste inchangée.')
+        if len(groq_valid) == 19:
+            st.success('V3 Groq : 19/19 évaluations persistantes. Les matrices et la sensibilité sont disponibles dans le menu.')
+        else:
+            st.info(f'V3 Groq : {len(groq_valid)}/19. Pour terminer depuis CMD : python run_groq_batch.py')
+        pending = ([key for key in cm_catalog.index if key not in v2_valid]
+                   if ALLOW_LOCAL_OLLAMA else list(cm_catalog.index))
         if pending:
-            target = st.selectbox('Mesure à évaluer', pending,
+            target = st.selectbox('Mesure à évaluer en direct', pending,
                                   format_func=lambda key: f'{key} · {str(cm_catalog.loc[key, "name"])[:45]}')
             if ALLOW_LOCAL_OLLAMA:
                 st.warning('Mode expérimentation locale : Ollama doit être démarré sur ce PC.')
@@ -588,15 +610,16 @@ elif navigation.startswith('◎'):
                         'Aucun accès au serveur Ollama local n’est nécessaire.')
         else:
             st.success('19/19 évaluations V2 disponibles.')
-        surface_note('Les premières évaluations V2 restent très répétitives. '
-                     'La présence de justifications ne garantit pas la qualité des scores.',
+        surface_note('Les scores sont des évaluations expérimentales LLM et ne constituent pas une validation factuelle. '
+                     'La diversité des scores et les résultats de sensibilité doivent être interprétés prudemment.',
                      title='Évaluation critique')
     st.markdown('### Provenance des données')
     st.dataframe(pd.DataFrame({
-        'Jeu de données': ['V1 · Baseline', 'V2 · Justifications'],
+        'Jeu de données': ['V1 · Llama baseline', 'V2 · Llama local', 'V3 · Groq GPT-OSS 20B'],
         'Statut': ['Complet' if v1 is not None else 'Absent',
-                   'Complet' if len(v2_valid)==19 else 'Partiel'],
-        'Évaluations': [19 if v1 is not None else 0, len(v2_valid)],
+                   'Complet' if len(v2_valid)==19 else 'Partiel',
+                   'Complet' if len(groq_valid)==19 else 'Partiel'],
+        'Évaluations': [19 if v1 is not None else 0, len(v2_valid), len(groq_valid)],
     }), width='stretch', hide_index=True)
 
 elif navigation.startswith('▤'):
@@ -625,7 +648,7 @@ elif navigation.startswith('▤'):
         st.markdown(
             '**Ce qui est reproduit :** poids publiés, normalisation, somme pondérée et '
             'analyse de sensibilité ±6 %.\n\n'
-            '**Ce qui est expérimental :** scores générés par Llama et justifications V2.\n\n'
+            '**Ce qui est expérimental :** scores Llama V1/V2 et scores Groq V3, évalués séparément.\n\n'
             '**Ce qui n’est pas disponible :** matrices originales de comparaison par paires '
             'AHP, contexte brut complet SC02/SC03, scores individuels des évaluateurs de l’article.\n\n'
             '**Précaution :** l’outil ne détecte pas automatiquement la véracité d’un contenu '

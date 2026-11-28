@@ -1,0 +1,20 @@
+﻿,Mean_Rank,Rank_SD,Robustness_Index,name
+CM15,1.0,0.0,1.0,Understand who communicated the disinformation and how they did it
+CM19,2.0,0.0,1.0,Global government-initiated interventions: public awareness and literacy campaigns
+CM12,3.0,0.0,1.0,Invest in educational programs that highlight the problems surrounding D&FN
+CM13,4.090909090909091,0.28747978728803447,0.967986660658348,Invest in strategic planning for high-level situation assessment
+CM09,5.090909090909091,0.51425947722658,0.9427327976362383,"Campaigns directed to internet users, in particular young users"
+CM17,5.818181818181818,0.38569460791993493,0.9570495982271787,Engage in direct contact with social media platforms (country or European specific)
+CM10,7.545454545454546,1.157083823759805,0.8711487946815362,"Educational programs for the public, educating for the detection of D&FN"
+CM18,7.818181818181818,0.385694607919935,0.9570495982271787,Elevate relevant and trusted content from trusted sources in search engines
+CM16,7.818181818181818,0.385694607919935,0.9570495982271787,Promote fact-checking initiatives
+CM03,7.818181818181818,0.385694607919935,0.9570495982271787,Use human content reviewers to detect disinformation
+CM07,11.0,0.0,1.0,Legislative and regulatory changes to ensure corporate responsibility in tackling D&FN
+CM08,12.090909090909092,0.2874797872880345,0.967986660658348,Police public announcement: raising awareness of D&FN crime(s)
+CM14,13.272727272727273,0.616575453011388,0.9313390364129858,Definition of the source of D&FN
+CM02,13.636363636363637,0.4810456929208346,0.9464314373139382,Campaigns / training directed to LEAs
+CM04,15.0,0.0,1.0,Invest in training in the detection of D&FN-related crimes
+CM01,16.0,0.0,1.0,Close fake news spreading accounts from social media
+CM05,17.0,0.0,1.0,Global government-initiated interventions: introduce new legislation and regulations
+CM06,18.0,0.0,1.0,Deterrent criminalisation of high-risk disinformation events
+CM11,19.0,0.0,1.0,"Deterrence messaging in the context of community policing (police officers approaching offenders, particularly minors)"

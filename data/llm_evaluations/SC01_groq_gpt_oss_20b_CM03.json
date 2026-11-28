@@ -1,0 +1,36 @@
+{
+  "scenario": "SC01",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "evaluation_version": "groq_full_experiment",
+  "countermeasure_id": "CM03",
+  "scores_and_justifications": {
+    "C1": {
+      "score": 8,
+      "justification": "Human content reviewers add a layer of editorial judgment that is generally perceived as more trustworthy than automated flags alone, boosting the Media Trust Index."
+    },
+    "C2": {
+      "score": 7,
+      "justification": "Reviewers can provide context and explanations that aid readers’ media literacy, though the impact depends on the quality of the explanations."
+    },
+    "C3": {
+      "score": 9,
+      "justification": "Human reviewers can align with established fact‑checking organizations, creating a strong consensus signal when they corroborate each other’s findings."
+    },
+    "C4": {
+      "score": 6,
+      "justification": "Effective detection of disinformation can mitigate social unrest and economic harm, but the impact is moderate because other factors also influence stability."
+    },
+    "C5": {
+      "score": 8,
+      "justification": "The countermeasure relies on editorial staff rather than police, so it is highly feasible within existing resource constraints."
+    }
+  },
+  "prompt": "You are an expert in multi-criteria decision analysis.\n\nEvaluate the following countermeasure in the context\nof a potentially misleading news publication.\n\nCASE:\n{\n  \"id\": \"SC01\",\n  \"article_use_case\": 1,\n  \"category\": \"COVID-19-related health disinformation\",\n  \"description\": \"A COVID-19-related fake-news scenario.\",\n  \"documented_example\": {\n    \"text\": \"The NHS sold out its staff. Simply heartbreaking.\",\n    \"url_as_shown_in_article\": \"https://news.sky.com/story/the-nhs-sold-out-its-staff\",\n    \"context\": \"The paper describes this as a potentially harmful tweet about alleged negligence by the UK National Health Service during the COVID-19 pandemic.\",\n    \"impact\": 3,\n    \"investigation_id\": 1,\n    \"investigation_tweet_node\": \"1\"\n  },\n  \"raw_original_case_payload_available_in_pdf\": false\n}\n\nCOUNTERMEASURE:\nUse human content reviewers to detect disinformation\n\nCRITERIA:\nC1: Media Trust Index\nC2: Media Literacy Index\nC3: Consensus amongst fact-checkers\nC4: Social and economic stability\nC5: Resources of the police\n\nINSTRUCTIONS:\n1. Evaluate each criterion independently.\n2. Assign an integer score from 1 to 10.\n3. Provide a specific justification for each score.\n4. Consider the countermeasure's actual characteristics.\n5. Do not assume the publication is false without evidence.\n6. Do not invent facts or evidence.\n7. For C5, a high score means good feasibility\n   given available police resources.\n8. Do not force scores to be different.\n\nReturn only valid JSON in this format:\n\n{\n  \"C1\": {\"score\": 8, \"justification\": \"...\"},\n  \"C2\": {\"score\": 7, \"justification\": \"...\"},\n  \"C3\": {\"score\": 9, \"justification\": \"...\"},\n  \"C4\": {\"score\": 6, \"justification\": \"...\"},\n  \"C5\": {\"score\": 8, \"justification\": \"...\"}\n}\n",
+  "generation_parameters": {
+    "temperature": 0,
+    "max_tokens": 2400,
+    "response_format": "json_object"
+  },
+  "protocol_note": "Distinct from local Llama V1 and partial V2; not the original article dataset."
+}
