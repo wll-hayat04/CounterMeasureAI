@@ -36,3 +36,4 @@ Thumbs.db
 # Local backups
 app_backup.py
 app_previous.py
+desktop.ini
