@@ -1,0 +1,29 @@
+{
+    "scenario": "SC01",
+    "model": "llama3.1:8b",
+    "evaluation_version": "v2",
+    "countermeasure_id": "CM01",
+    "scores_and_justifications": {
+        "C1": {
+            "score": 8,
+            "justification": "The countermeasure targets fake news spreading accounts, which may be perceived as a measure to protect media trust. However, the effectiveness of this approach in restoring trust is uncertain."
+        },
+        "C2": {
+            "score": 7,
+            "justification": "The countermeasure may contribute to media literacy by reducing the spread of misinformation, but its direct impact on media literacy is limited."
+        },
+        "C3": {
+            "score": 9,
+            "justification": "Closing fake news spreading accounts is a clear and direct measure to address the issue of misinformation, which aligns with the consensus amongst fact-checkers."
+        },
+        "C4": {
+            "score": 6,
+            "justification": "The countermeasure may have a limited impact on social and economic stability, as it primarily targets the spread of misinformation rather than addressing the underlying causes of the issue."
+        },
+        "C5": {
+            "score": 8,
+            "justification": "Closing fake news spreading accounts is a feasible measure given available police resources, as it primarily involves identifying and removing accounts rather than requiring significant personnel or equipment."
+        }
+    },
+    "prompt": "\nYou are an expert in multi-criteria decision analysis.\n\nEvaluate the following countermeasure in the context\nof a potentially misleading news publication.\n\nCASE:\n{\n  \"text\": \"The NHS sold out its staff. Simply heartbreaking.\",\n  \"url_as_shown_in_article\": \"https://news.sky.com/story/the-nhs-sold-out-its-staff\",\n  \"context\": \"The paper describes this as a potentially harmful tweet about alleged negligence by the UK National Health Service during the COVID-19 pandemic.\",\n  \"impact\": 3,\n  \"investigation_id\": 1,\n  \"investigation_tweet_node\": \"1\"\n}\n\nCOUNTERMEASURE:\nClose fake news spreading accounts from social media\n\nCRITERIA:\nC1: Media Trust Index\nC2: Media Literacy Index\nC3: Consensus amongst fact-checkers\nC4: Social and economic stability\nC5: Resources of the police\n\nINSTRUCTIONS:\n1. Evaluate each criterion independently.\n2. Assign an integer score from 1 to 10.\n3. Provide a specific justification for each score.\n4. Consider the countermeasure's actual characteristics.\n5. Do not assume the publication is false without evidence.\n6. Do not invent facts or evidence.\n7. For C5, a high score means good feasibility\n   given available police resources.\n8. Do not force scores to be different.\n\nReturn only valid JSON in this format:\n\n{\n  \"C1\": {\"score\": 8, \"justification\": \"...\"},\n  \"C2\": {\"score\": 7, \"justification\": \"...\"},\n  \"C3\": {\"score\": 9, \"justification\": \"...\"},\n  \"C4\": {\"score\": 6, \"justification\": \"...\"},\n  \"C5\": {\"score\": 8, \"justification\": \"...\"}\n}\n"
+}

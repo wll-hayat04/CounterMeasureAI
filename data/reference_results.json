@@ -1,0 +1,115 @@
+{
+  "source": "Noronha et al. (2026), Table 4, p. 13; Section 6.1, pp. 17-18",
+  "important_interpretation": "Table 4 reports mean rank and rank standard deviation from the sensitivity analysis; these are not the raw LLM score matrix or a single-case ranking.",
+  "published_mean_rank": [
+    {
+      "mean_rank": 1.0,
+      "rank_standard_deviation": 0.0,
+      "countermeasure_name": "Promote fact-checking initiatives"
+    },
+    {
+      "mean_rank": 2.0,
+      "rank_standard_deviation": 0.0,
+      "countermeasure_name": "Global government-initiated interventions - public awareness and literacy campaigns"
+    },
+    {
+      "mean_rank": 3.09,
+      "rank_standard_deviation": 0.3,
+      "countermeasure_name": "Use human content reviewers to detect disinformation"
+    },
+    {
+      "mean_rank": 4.0,
+      "rank_standard_deviation": 0.45,
+      "countermeasure_name": "Legislative and regulatory changes ensure corporate responsibility in tackling D&FN"
+    },
+    {
+      "mean_rank": 5.27,
+      "rank_standard_deviation": 0.47,
+      "countermeasure_name": "Global government-initiated interventions - introduce new legislation and regulations"
+    },
+    {
+      "mean_rank": 5.64,
+      "rank_standard_deviation": 0.67,
+      "countermeasure_name": "Invest in educational programs that highlight the problems surrounding D&FN"
+    },
+    {
+      "mean_rank": 7.0,
+      "rank_standard_deviation": 0.0,
+      "countermeasure_name": "Educational programs for the public, educating for the detection of D&FN"
+    },
+    {
+      "mean_rank": 8.0,
+      "rank_standard_deviation": 0.0,
+      "countermeasure_name": "Elevate relevant and trusted content from trusted sources in search engines"
+    },
+    {
+      "mean_rank": 9.09,
+      "rank_standard_deviation": 0.3,
+      "countermeasure_name": "Campaigns / training directed to LEAs"
+    },
+    {
+      "mean_rank": 9.91,
+      "rank_standard_deviation": 0.3,
+      "countermeasure_name": "Invest in strategic planning for high-level situation assessment"
+    },
+    {
+      "mean_rank": 11.27,
+      "rank_standard_deviation": 0.47,
+      "countermeasure_name": "Engaging in direct contact with social media platforms (Country or European specific)"
+    },
+    {
+      "mean_rank": 12.27,
+      "rank_standard_deviation": 0.79,
+      "countermeasure_name": "Campaigns directed to internet users, in particular young users"
+    },
+    {
+      "mean_rank": 12.45,
+      "rank_standard_deviation": 0.69,
+      "countermeasure_name": "Deterrence messaging in the context of community policing (Police officers approaching offenders, particularly minors)"
+    },
+    {
+      "mean_rank": 14.0,
+      "rank_standard_deviation": 0.0,
+      "countermeasure_name": "Understand who communicated the disinformation and how they did it"
+    },
+    {
+      "mean_rank": 15.0,
+      "rank_standard_deviation": 0.0,
+      "countermeasure_name": "Close fake news spreading accounts from social media"
+    },
+    {
+      "mean_rank": 16.0,
+      "rank_standard_deviation": 0.0,
+      "countermeasure_name": "Police public announcement - raising awareness of D&FN crime(s)"
+    },
+    {
+      "mean_rank": 17.0,
+      "rank_standard_deviation": 0.0,
+      "countermeasure_name": "Deterrent criminalisation of high-risk disinformation events"
+    },
+    {
+      "mean_rank": 18.45,
+      "rank_standard_deviation": 0.52,
+      "countermeasure_name": "Definition of the source of D&FN"
+    },
+    {
+      "mean_rank": 18.55,
+      "rank_standard_deviation": 0.52,
+      "countermeasure_name": "Invest in training in the detection of D&FN-related crimes"
+    }
+  ],
+  "sensitivity_analysis": {
+    "weight_variation_percent": 6,
+    "number_of_criteria": 5,
+    "number_of_scenarios_including_baseline": 11,
+    "average_rank_standard_deviation": 0.288,
+    "maximum_possible_deviation": 8.98,
+    "average_robustness_index": 0.968,
+    "note": "The authors varied each criterion weight individually by +/-6%, proportionally adjusted the remaining weights, and used one fixed fake-news instance."
+  },
+  "expert_evaluation": {
+    "average_rating_out_of_10": 8.4,
+    "lowest_single_rating": 5,
+    "note": "Reported ratings of recommendation usefulness by law-enforcement evaluators."
+  }
+}

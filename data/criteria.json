@@ -1,0 +1,38 @@
+{
+  "source": {
+    "article": "Noronha et al. (2026), Table 3, p. 13",
+    "note": "Published normalized weights. Original expert pairwise-comparison matrices are not included in the article PDF."
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "name": "Media Trust Index",
+      "weight": 0.286,
+      "preference": "max"
+    },
+    {
+      "id": "C2",
+      "name": "Media Literacy Index",
+      "weight": 0.202,
+      "preference": "max"
+    },
+    {
+      "id": "C3",
+      "name": "Consensus amongst fact-checkers",
+      "weight": 0.205,
+      "preference": "max"
+    },
+    {
+      "id": "C4",
+      "name": "Social and economic stability",
+      "weight": 0.123,
+      "preference": "max"
+    },
+    {
+      "id": "C5",
+      "name": "Resources of the police",
+      "weight": 0.184,
+      "preference": "max"
+    }
+  ]
+}

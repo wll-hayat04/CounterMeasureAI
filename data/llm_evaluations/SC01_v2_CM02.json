@@ -1,0 +1,29 @@
+{
+    "scenario": "SC01",
+    "model": "llama3.1:8b",
+    "evaluation_version": "v2",
+    "countermeasure_id": "CM02",
+    "scores_and_justifications": {
+        "C1": {
+            "score": 8,
+            "justification": "The countermeasure targets LEAs, which are responsible for regulating media content. A well-designed campaign can increase trust in media by promoting fact-checking and media literacy. However, the effectiveness of the campaign depends on the quality of the content and the reach of the target audience."
+        },
+        "C2": {
+            "score": 7,
+            "justification": "Media literacy training can be effective in increasing critical thinking skills among the target audience. However, the impact may be limited if the training is not comprehensive or if the audience is not receptive to the message."
+        },
+        "C3": {
+            "score": 9,
+            "justification": "Fact-checkers can provide valuable insights and evidence to support or refute the claims made in the publication. A consensus amongst fact-checkers can increase the credibility of the countermeasure and provide a clear direction for the LEAs."
+        },
+        "C4": {
+            "score": 6,
+            "justification": "The countermeasure may have a positive impact on social and economic stability by promoting fact-checking and media literacy. However, the impact may be limited if the countermeasure is not widely adopted or if the target audience is not receptive to the message."
+        },
+        "C5": {
+            "score": 8,
+            "justification": "The countermeasure is feasible given available police resources, as it primarily involves campaigns and training. However, the effectiveness of the countermeasure may depend on the quality of the content and the reach of the target audience."
+        }
+    },
+    "prompt": "\nYou are an expert in multi-criteria decision analysis.\n\nEvaluate the following countermeasure in the context\nof a potentially misleading news publication.\n\nCASE:\n{\n  \"text\": \"The NHS sold out its staff. Simply heartbreaking.\",\n  \"url_as_shown_in_article\": \"https://news.sky.com/story/the-nhs-sold-out-its-staff\",\n  \"context\": \"The paper describes this as a potentially harmful tweet about alleged negligence by the UK National Health Service during the COVID-19 pandemic.\",\n  \"impact\": 3,\n  \"investigation_id\": 1,\n  \"investigation_tweet_node\": \"1\"\n}\n\nCOUNTERMEASURE:\nCampaigns / training directed to LEAs\n\nCRITERIA:\nC1: Media Trust Index\nC2: Media Literacy Index\nC3: Consensus amongst fact-checkers\nC4: Social and economic stability\nC5: Resources of the police\n\nINSTRUCTIONS:\n1. Evaluate each criterion independently.\n2. Assign an integer score from 1 to 10.\n3. Provide a specific justification for each score.\n4. Consider the countermeasure's actual characteristics.\n5. Do not assume the publication is false without evidence.\n6. Do not invent facts or evidence.\n7. For C5, a high score means good feasibility\n   given available police resources.\n8. Do not force scores to be different.\n\nReturn only valid JSON in this format:\n\n{\n  \"C1\": {\"score\": 8, \"justification\": \"...\"},\n  \"C2\": {\"score\": 7, \"justification\": \"...\"},\n  \"C3\": {\"score\": 9, \"justification\": \"...\"},\n  \"C4\": {\"score\": 6, \"justification\": \"...\"},\n  \"C5\": {\"score\": 8, \"justification\": \"...\"}\n}\n"
+}

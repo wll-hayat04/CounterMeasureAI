@@ -1,0 +1,37 @@
+{
+  "source": "Noronha et al. (2026), Section 5.1, pp. 11-12",
+  "note": "The article names three scenario categories. It gives a concrete NHS-related tweet example for the COVID-19 case. It does not provide full raw text for the two political scenarios in the PDF.",
+  "scenarios": [
+    {
+      "id": "SC01",
+      "article_use_case": 1,
+      "category": "COVID-19-related health disinformation",
+      "description": "A COVID-19-related fake-news scenario.",
+      "documented_example": {
+        "text": "The NHS sold out its staff. Simply heartbreaking.",
+        "url_as_shown_in_article": "https://news.sky.com/story/the-nhs-sold-out-its-staff",
+        "context": "The paper describes this as a potentially harmful tweet about alleged negligence by the UK National Health Service during the COVID-19 pandemic.",
+        "impact": 3,
+        "investigation_id": 1,
+        "investigation_tweet_node": "1"
+      },
+      "raw_original_case_payload_available_in_pdf": false
+    },
+    {
+      "id": "SC02",
+      "article_use_case": 2,
+      "category": "Far-left political misinformation",
+      "description": "A far-left political fake-news narrative.",
+      "documented_example": null,
+      "raw_original_case_payload_available_in_pdf": false
+    },
+    {
+      "id": "SC03",
+      "article_use_case": 3,
+      "category": "Far-right political misinformation",
+      "description": "A far-right political fake-news case.",
+      "documented_example": null,
+      "raw_original_case_payload_available_in_pdf": false
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "source": "Noronha et al. (2026), Table 5, p. 14",
+  "count": 19,
+  "countermeasures": [
+    {
+      "id": "CM01",
+      "article_id": 1,
+      "name": "Close fake news spreading accounts from social media"
+    },
+    {
+      "id": "CM02",
+      "article_id": 2,
+      "name": "Campaigns / training directed to LEAs"
+    },
+    {
+      "id": "CM03",
+      "article_id": 3,
+      "name": "Use human content reviewers to detect disinformation"
+    },
+    {
+      "id": "CM04",
+      "article_id": 4,
+      "name": "Invest in training in the detection of D&FN-related crimes"
+    },
+    {
+      "id": "CM05",
+      "article_id": 5,
+      "name": "Global government-initiated interventions: introduce new legislation and regulations"
+    },
+    {
+      "id": "CM06",
+      "article_id": 6,
+      "name": "Deterrent criminalisation of high-risk disinformation events"
+    },
+    {
+      "id": "CM07",
+      "article_id": 7,
+      "name": "Legislative and regulatory changes to ensure corporate responsibility in tackling D&FN"
+    },
+    {
+      "id": "CM08",
+      "article_id": 8,
+      "name": "Police public announcement: raising awareness of D&FN crime(s)"
+    },
+    {
+      "id": "CM09",
+      "article_id": 9,
+      "name": "Campaigns directed to internet users, in particular young users"
+    },
+    {
+      "id": "CM10",
+      "article_id": 10,
+      "name": "Educational programs for the public, educating for the detection of D&FN"
+    },
+    {
+      "id": "CM11",
+      "article_id": 11,
+      "name": "Deterrence messaging in the context of community policing (police officers approaching offenders, particularly minors)"
+    },
+    {
+      "id": "CM12",
+      "article_id": 12,
+      "name": "Invest in educational programs that highlight the problems surrounding D&FN"
+    },
+    {
+      "id": "CM13",
+      "article_id": 13,
+      "name": "Invest in strategic planning for high-level situation assessment"
+    },
+    {
+      "id": "CM14",
+      "article_id": 14,
+      "name": "Definition of the source of D&FN"
+    },
+    {
+      "id": "CM15",
+      "article_id": 15,
+      "name": "Understand who communicated the disinformation and how they did it"
+    },
+    {
+      "id": "CM16",
+      "article_id": 16,
+      "name": "Promote fact-checking initiatives"
+    },
+    {
+      "id": "CM17",
+      "article_id": 17,
+      "name": "Engage in direct contact with social media platforms (country or European specific)"
+    },
+    {
+      "id": "CM18",
+      "article_id": 18,
+      "name": "Elevate relevant and trusted content from trusted sources in search engines"
+    },
+    {
+      "id": "CM19",
+      "article_id": 19,
+      "name": "Global government-initiated interventions: public awareness and literacy campaigns"
+    }
+  ]
+}

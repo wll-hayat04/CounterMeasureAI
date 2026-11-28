@@ -1,0 +1,29 @@
+{
+    "scenario": "SC01",
+    "model": "llama3.1:8b",
+    "evaluation_version": "v2",
+    "countermeasure_id": "CM03",
+    "scores_and_justifications": {
+        "C1": {
+            "score": 8,
+            "justification": "The countermeasure relies on human content reviewers, which may not be directly related to the Media Trust Index. However, it implies a level of transparency and accountability, which can contribute to a higher Media Trust Index."
+        },
+        "C2": {
+            "score": 7,
+            "justification": "The countermeasure requires human content reviewers to detect disinformation, which may not directly improve media literacy. However, it can help to identify and correct misinformation, contributing to a higher Media Literacy Index."
+        },
+        "C3": {
+            "score": 9,
+            "justification": "The countermeasure involves human content reviewers, which can lead to a high level of consensus amongst fact-checkers, as they can work together to identify and correct misinformation."
+        },
+        "C4": {
+            "score": 6,
+            "justification": "The countermeasure may have a moderate impact on social and economic stability, as it can help to reduce the spread of misinformation, but it may not have a significant impact on the overall stability."
+        },
+        "C5": {
+            "score": 8,
+            "justification": "The countermeasure relies on human content reviewers, which can be feasible given available police resources, as it can be implemented in conjunction with existing law enforcement efforts."
+        }
+    },
+    "prompt": "\nYou are an expert in multi-criteria decision analysis.\n\nEvaluate the following countermeasure in the context\nof a potentially misleading news publication.\n\nCASE:\n{\n  \"text\": \"The NHS sold out its staff. Simply heartbreaking.\",\n  \"url_as_shown_in_article\": \"https://news.sky.com/story/the-nhs-sold-out-its-staff\",\n  \"context\": \"The paper describes this as a potentially harmful tweet about alleged negligence by the UK National Health Service during the COVID-19 pandemic.\",\n  \"impact\": 3,\n  \"investigation_id\": 1,\n  \"investigation_tweet_node\": \"1\"\n}\n\nCOUNTERMEASURE:\nUse human content reviewers to detect disinformation\n\nCRITERIA:\nC1: Media Trust Index\nC2: Media Literacy Index\nC3: Consensus amongst fact-checkers\nC4: Social and economic stability\nC5: Resources of the police\n\nINSTRUCTIONS:\n1. Evaluate each criterion independently.\n2. Assign an integer score from 1 to 10.\n3. Provide a specific justification for each score.\n4. Consider the countermeasure's actual characteristics.\n5. Do not assume the publication is false without evidence.\n6. Do not invent facts or evidence.\n7. For C5, a high score means good feasibility\n   given available police resources.\n8. Do not force scores to be different.\n\nReturn only valid JSON in this format:\n\n{\n  \"C1\": {\"score\": 8, \"justification\": \"...\"},\n  \"C2\": {\"score\": 7, \"justification\": \"...\"},\n  \"C3\": {\"score\": 9, \"justification\": \"...\"},\n  \"C4\": {\"score\": 6, \"justification\": \"...\"},\n  \"C5\": {\"score\": 8, \"justification\": \"...\"}\n}\n"
+}
