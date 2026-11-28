@@ -131,17 +131,44 @@ def ranking_figure(data: pd.DataFrame, limit: int = 10) -> go.Figure:
 
 
 def weight_figure(weight_series: pd.Series, crit: pd.DataFrame) -> go.Figure:
+    """Compact, readable AHP-weight chart for the narrow Streamlit right column."""
     w = weight_series.reindex(CRIT_IDS).iloc[::-1]
-    labels = [f'{i} · {str(crit.loc[i, "name"])}' for i in w.index]
+    short_names = {
+        'C1': 'C1 · Confiance',
+        'C2': 'C2 · Éducation',
+        'C3': 'C3 · Vérification',
+        'C4': 'C4 · Stabilité',
+        'C5': 'C5 · Police',
+    }
+    labels = [short_names[cid] for cid in w.index]
+    original_names = [str(crit.loc[cid, 'name']) for cid in w.index]
     fig = go.Figure(go.Bar(
-        x=w.values, y=labels, orientation='h',
+        x=w.to_numpy(dtype=float),
+        y=labels,
+        orientation='h',
         marker=dict(color=['#CBD5F5', '#B3C1F6', '#9D9CF7', '#7A7AEE', ACCENT]),
-        text=[f'{x:.1%}' for x in w.values], textposition='outside',
-        hovertemplate='%{y}<br>Poids : %{x:.3f}<extra></extra>',
+        text=[f'{value * 100:.1f} %' for value in w],
+        textposition='outside',
+        textfont=dict(size=11, color=INK),
+        cliponaxis=False,
+        customdata=np.array(original_names).reshape(-1, 1),
+        hovertemplate='<b>%{customdata[0]}</b><br>Poids AHP : %{x:.1%}<extra></extra>',
     ))
-    fig.update_layout(bargap=.45, xaxis_title='Importance relative', yaxis_title=None)
-    fig.update_xaxes(range=[0, max(.38, float(w.max()) * 1.3)], tickformat='.0%')
-    return chart_layout(fig, 280)
+    fig = chart_layout(fig, 285)
+    fig.update_layout(
+        bargap=.48,
+        margin=dict(l=110, r=55, t=14, b=12),
+        xaxis_title=None,
+        yaxis_title=None,
+    )
+    fig.update_xaxes(
+        range=[0, .37], showgrid=False, showticklabels=False,
+        zeroline=False, fixedrange=True,
+    )
+    fig.update_yaxes(
+        showgrid=False, tickfont=dict(size=10), fixedrange=True,
+    )
+    return fig
 
 
 def matrix_figure(data: pd.DataFrame) -> go.Figure:
@@ -330,7 +357,7 @@ if navigation.startswith('◈'):
                 f'<strong>{float(row["Global_Score"]):.6f}</strong></div></div>',
                 unsafe_allow_html=True,
             )
-    surface_note('Ces trois recommandations sont ex æquo ; leur ordre visuel ne représente pas une préférence.',
+    surface_note("Les contre-mesures sont classees par score MCDA decroissant. Plusieurs mesures peuvent etre ex aequo lorsque leurs scores sont identiques.",
                  title='Lecture correcte du Top 3')
     left, right = st.columns([1.5, 1], gap='large')
     with left:
@@ -628,7 +655,7 @@ elif navigation.startswith('▤'):
     steps = [
         ('01', 'Cas d’étude', 'Contexte SC01'), ('02', 'LLM', '95 scores numériques'),
         ('03', 'MCDA', 'Normalisation par colonne'), ('04', 'AHP', 'Poids publiés'),
-        ('05', 'Robustesse', '11 perturbations'),
+        ('05', 'Robustesse', '11 scénarios : 1 référence + 10 perturbations'),
     ]
     for col, (num, label, desc) in zip(st.columns(5, gap='medium'), steps):
         with col:
