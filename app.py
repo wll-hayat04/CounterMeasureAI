@@ -7,6 +7,7 @@ Run: python -m streamlit run app.py
 from __future__ import annotations
 
 import json
+import os
 from html import escape
 from pathlib import Path
 
@@ -28,7 +29,7 @@ from experiment import (
     sensitivity,
     v2_status,
 )
-from llm_engine import evaluate_one
+from llm_engine import evaluate_one, evaluate_groq
 
 ROOT = Path(__file__).resolve().parent
 ACCENT = '#6155E8'
@@ -37,6 +38,20 @@ TEAL = '#10B8A0'
 MUTED = '#77849B'
 BORDER = '#E5EAF3'
 CRIT_IDS = [f'C{i}' for i in range(1, 6)]
+# Live Ollama inference is opt-in. Disabled by default on public cloud deployments.
+ALLOW_LOCAL_OLLAMA = os.getenv('COUNTERMEASURE_ENABLE_OLLAMA', '0').strip() == '1'
+
+
+def get_groq_key() -> str:
+    """Read Groq secret without requiring a local secrets.toml file."""
+    key = os.environ.get('GROQ_API_KEY', '').strip()
+    if key:
+        return key
+    try:
+        return str(st.secrets.get('GROQ_API_KEY', '')).strip()
+    except Exception:
+        return ''
+
 
 st.set_page_config(
     page_title='CounterMeasureAI · Decision Intelligence Studio',
@@ -514,18 +529,63 @@ elif navigation.startswith('◎'):
         if pending:
             target = st.selectbox('Mesure à évaluer', pending,
                                   format_func=lambda key: f'{key} · {str(cm_catalog.loc[key, "name"])[:45]}')
-            st.warning('L’exécution Ollama est locale et peut être lente sur CPU. '
-                       'Le tableau de bord V1 reste utilisable sans terminer V2.')
-            if st.button('Lancer cette évaluation', type='primary'):
-                with st.spinner(f'Évaluation de {target}…'):
-                    try:
-                        path, _ = evaluate_one(target)
-                        st.success(f'Évaluation sauvegardée dans {path.name}.')
-                        st.rerun()
-                    except Exception as exc:
-                        st.error(f'Échec Ollama : {exc}')
-            st.caption('Pour une exécution séquentielle en CMD :')
-            st.code('python run_all.py', language='bash')
+            if ALLOW_LOCAL_OLLAMA:
+                st.warning('Mode expérimentation locale : Ollama doit être démarré sur ce PC.')
+                if st.button('Lancer cette évaluation', type='primary'):
+                    with st.spinner(f'Évaluation de {target}…'):
+                        try:
+                            path, _ = evaluate_one(target)
+                            st.success(f'Évaluation sauvegardée dans {path.name}.')
+                            st.rerun()
+                        except Exception as exc:
+                            st.error(f'Échec Ollama : {exc}')
+                st.caption('Pour une exécution séquentielle locale en CMD :')
+                st.code('python run_all.py', language='bash')
+            elif get_groq_key():
+                st.info('Clé Groq détectée · Évaluation à la demande')
+                groq_model = st.selectbox(
+                    'Modèle Groq',
+                    ['openai/gpt-oss-20b', 'openai/gpt-oss-120b'],
+                    help='GPT-OSS 20B et 120B : expériences sur des modèles distincts du Llama local V1.',
+                )
+                if 'groq_results' not in st.session_state:
+                    st.session_state['groq_results'] = {}
+                if 'groq_requests' not in st.session_state:
+                    st.session_state['groq_requests'] = 0
+                st.caption('2 évaluations Groq maximum par session. Aucune requête automatique. '
+                           'Les nouvelles notes sont expérimentales et distinctes de la baseline V1.')
+                if st.button('✨ Évaluer avec Groq', type='primary',
+                             disabled=st.session_state['groq_requests'] >= 2):
+                    if (target, groq_model) in st.session_state['groq_results']:
+                        st.info('Résultat déjà présent dans cette session.')
+                    else:
+                        st.session_state['groq_requests'] += 1
+                        with st.spinner(f'Évaluation Groq de {target}…'):
+                            try:
+                                response_groq = evaluate_groq(target, api_key=get_groq_key(),
+                                                               model=groq_model, timeout=65)
+                                st.session_state['groq_results'][(target, groq_model)] = response_groq
+                            except Exception as exc:
+                                st.error(f'Groq indisponible : {type(exc).__name__}. '
+                                         'Si erreur 404, vérifiez le modèle accessible à votre compte. '
+                                         'Les résultats V1 restent accessibles.')
+                current_groq = st.session_state['groq_results'].get((target, groq_model))
+                if current_groq:
+                    st.markdown('**Évaluation Groq :** ' + h(target))
+                    for cid in CRIT_IDS:
+                        item = current_groq['scores_and_justifications'][cid]
+                        st.markdown(
+                            f'<div class="criterion-audit"><div class="audit-head"><strong>{cid} · '
+                            f'{h(crit.loc[cid, "name"])}</strong><span>{int(item["score"])}/10</span></div>'
+                            f'<p>{h(item["justification"])}</p></div>',
+                            unsafe_allow_html=True,
+                        )
+                    st.caption('Résultat temporaire de session, non enregistré dans le dépôt GitHub. '
+                               'La matrice V1 et le classement publié restent inchangés.')
+            else:
+                st.info('Mode démonstration publique : les résultats V1 et les justifications V2 déjà enregistrées sont consultables. '
+                        'Pour activer Groq, ajouter GROQ_API_KEY dans les secrets Streamlit Cloud. '
+                        'Aucun accès au serveur Ollama local n’est nécessaire.')
         else:
             st.success('19/19 évaluations V2 disponibles.')
         surface_note('Les premières évaluations V2 restent très répétitives. '

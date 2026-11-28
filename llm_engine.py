@@ -123,3 +123,47 @@ def evaluate_pending(*, limit=None, model=MODEL, timeout=900, on_progress=None):
             if on_progress:
                 on_progress(i, len(remaining), cm, False)
     return successful, errors
+
+
+def evaluate_groq(cm_id, *, api_key: str, model='openai/gpt-oss-20b', timeout=65, case=None):
+    """One on-demand Groq evaluation, validated, with NO disk writes.
+
+    Intended for public Streamlit demonstrations. This does not overwrite
+    original V1 / V2 research datasets or falsely imply permanent storage.
+    """
+    from openai import OpenAI
+
+    if not api_key or not api_key.strip():
+        raise ValueError('Groq API key is missing.')
+    if model not in {'openai/gpt-oss-20b', 'openai/gpt-oss-120b'}:
+        raise ValueError('Model not allowed for this demonstration.')
+    df = catalog()
+    if cm_id not in df.index:
+        raise ValueError(f'Unknown countermeasure: {cm_id}')
+    cm = {'id': cm_id, 'name': str(df.loc[cm_id, 'name'])}
+    prompt = make_prompt(case if case is not None else scenario_sc01(), cm)
+    client = OpenAI(
+        base_url='https://api.groq.com/openai/v1',
+        api_key=api_key,
+        timeout=timeout,
+        max_retries=1,
+    )
+    completion = client.chat.completions.create(
+        model=model,
+        messages=[{'role': 'user', 'content': prompt}],
+        response_format={'type': 'json_object'},
+        temperature=0,
+        max_tokens=2400,
+    )
+    content = completion.choices[0].message.content
+    if not content:
+        raise ValueError('Groq returned no response content.')
+    result = validate_response(json.loads(content))
+    return {
+        'scenario': 'SC01',
+        'provider': 'groq',
+        'model': model,
+        'evaluation_version': 'groq_demo',
+        'countermeasure_id': cm_id,
+        'scores_and_justifications': result,
+    }
